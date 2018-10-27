@@ -7,7 +7,8 @@ hooker.EVENTS.append("with_open", help="This will be called after the file is op
 ```
 
 **Please** include the `help` part, as it gives the help info for `python -m hooker`.
-It will help your hook creators A LOT.
+It will help your hook creators A LOT. Describe **when** the event takes place and
+what **arguments** you pass to the hooks.
 
 ---
 
