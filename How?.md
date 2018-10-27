@@ -39,9 +39,13 @@ def foo(argument_1):
 
 ### The dependent one
 
-This on the other hand utilizes dependencies,
-`bar` function will be called AFTER `foo` function! If `foo` is not found,
-hooker will throw a `HookException`!
+This on the other hand utilizes dependencies, `bar` function will be
+called AFTER `foo` function! This will happen because hooker waits to
+find a module with `__name__` equal to `simple_hook` that hooks `on_start`
+at least once.
+
+So after ALL `on_start` hooks are run by `simple_hook`, `bar` function will
+run.
 
 `simple_hook_with_dependency.py`
 ```python
@@ -52,6 +56,9 @@ def bar(argument_1):
     print("I'll be called when crawler starts, but after simple_hook is run")
     return "world"
 ```
+
+If no dependency is used, hook calling is determined by the order
+that the module was imported.
 
 # The one that uses previous hooks
 
@@ -66,7 +73,29 @@ you can use a list of event names as well.
 ```python
 import hooker
 
-@hooker.hook(["on_start"], ["simple_hook", "simple_hook_with_dependency"])
+# Won't run! See note below!
+@hooker.hook(["on_start", "with_open"], ["simple_hook", "simple_hook_with_dependency"])
+def baz(argument_1, retvals):
+    print(retvals)
+    print("I'll be called after simple_hook and simple_hook_with_dependency")
+    return "asdf!"
+```
+
+NOTE: The above code does NOT run, as it hooks 2 events and has 2 dependencies.
+The dependencies are applicable to both events
+
+That means that both `simple_hook` and `simple_hook_with_dependency` must hook
+both `on_start` and `with_open`, which is not the case.
+
+To work around that, you can do the following:
+
+`retvals_with_multi_deps.py`
+```python
+import hooker
+
+# This will run happily
+@hooker.hook("on_start", ["simple_hook", "simple_hook_with_dependency"])
+@hooker.hook("with_open")
 def baz(argument_1, retvals):
     print(retvals)
     print("I'll be called after simple_hook and simple_hook_with_dependency")
