@@ -41,7 +41,7 @@ def foo(argument_1):
 
 This on the other hand utilizes dependencies,
 `bar` will be called AFTER `foo`! If `foo` is not found,
-hooker will nag!
+hooker will throw a `HookException`!
 
 `simple_hook_with_dependency.py`
 ```python
@@ -52,6 +52,8 @@ def bar(argument_1):
     print("I'll be called when crawler starts, but after simple_hook is run")
     return "world"
 ```
+
+# The one that uses previous hooks
 
 This hook uses the magic argument `retvals`. This argument contains all the
 return values of previously executed hooks in an OrderedDict:
