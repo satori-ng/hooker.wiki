@@ -40,7 +40,7 @@ def foo(argument_1):
 ### The dependent one
 
 This on the other hand utilizes dependencies,
-`bar` will be called AFTER `foo`! If `foo` is not found,
+`bar` function will be called AFTER `foo` function! If `foo` is not found,
 hooker will throw a `HookException`!
 
 `simple_hook_with_dependency.py`
