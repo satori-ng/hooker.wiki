@@ -15,7 +15,8 @@ module path or as regular filepath:
 is exactly the same with
 `HOOKER_SCRIPTS=plugins/simple_hook.py:plugins/simple_hook_with_dependency.py`
 
-On the other hand, regular `import` will work as well, but it is messy.
+On the other hand, regular python's `import` will work as well, but it will
+not give you the flexibility to interchange modules.
 
 ## Hook declaration
 
