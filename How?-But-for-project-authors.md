@@ -1,5 +1,3 @@
-It's really easy to use the hooker.
-
 First you got to declare your event like that:
 
 ```python
