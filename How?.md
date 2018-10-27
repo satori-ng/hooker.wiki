@@ -63,7 +63,7 @@ that the module was imported.
 # The one that uses previous hooks
 
 This hook uses the magic argument `retvals`. This argument contains all the
-return values of previously executed hooks in an OrderedDict:
+return values of previously executed hooks in an [OrderedDict](https://docs.python.org/3/library/collections.html#collections.OrderedDict):
 `{<function_pointer>: <return value>}`
 
 It also uses a list of dependencies. If you want to hook multiple events,
