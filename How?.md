@@ -77,7 +77,7 @@ import hooker
 @hooker.hook(["on_start", "with_open"], ["simple_hook", "simple_hook_with_dependency"])
 def baz(argument_1, retvals):
     print(retvals)
-    print("I'll be called after simple_hook and simple_hook_with_dependency")
+    print("I will throw HookException :(")
     return "asdf!"
 ```
 
@@ -98,6 +98,7 @@ import hooker
 @hooker.hook("with_open")
 def baz(argument_1, retvals):
     print(retvals)
-    print("I'll be called after simple_hook and simple_hook_with_dependency")
+    print("I'll be called after simple_hook and simple_hook_with_dependency on on_start")
+    print("But I'll be called on with_open too!")
     return "asdf!"
 ```
