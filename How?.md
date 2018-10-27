@@ -60,7 +60,7 @@ def bar(argument_1):
 If no dependency is used, hook calling is determined by the order
 that the module was imported.
 
-# The one that uses previous hooks
+### The one that uses previous hooks
 
 This hook uses the magic argument `retvals`. This argument contains all the
 return values of previously executed hooks in an [OrderedDict](https://docs.python.org/3/library/collections.html#collections.OrderedDict):
